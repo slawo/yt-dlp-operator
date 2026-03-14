@@ -1,0 +1,29 @@
+{
+  "name": "yt-dlp-operator",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "runArgs": [
+    "--env-file",
+    ".devcontainer/devcontainer.env"
+  ],
+  "mounts": [
+    "source=${localEnv:HOME}${localEnv:USERPROFILE},target=/host-home,type=bind,consistency=cached"
+  ],
+  "containerEnv": {
+    "YTDLP_HOST_HOME": "/host-home"
+  },
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "bash"
+      },
+      "extensions": [
+        "GitHub.copilot",
+        "GitHub.copilot-chat",
+        "ms-python.python"
+      ]
+    }
+  },
+  "postCreateCommand": "mkdir -p \"$YTDLP_DOWNLOAD_DIR\" && python3 scripts/refresh_yt_dlp_memory.py --version devcontainer-bootstrap || true"
+}

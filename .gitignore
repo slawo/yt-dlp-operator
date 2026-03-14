@@ -1,0 +1,4 @@
+.cache/
+yt_dlp_memory/generated/
+.devcontainer/devcontainer.local.env
+
